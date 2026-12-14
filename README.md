@@ -7,7 +7,6 @@ Site para montar e gerenciar as escalas de louvor, som e mídia e pregação. Pe
 **Acesso**
 - Login por e-mail e senha, com recuperação de senha
 - Perfis de administrador, líder e membro
-- Modo demonstração, sem cadastro
 
 **Cadastros**
 - Membros, com telefone, ministérios e funções

@@ -42,7 +42,6 @@ input.small { width: 72px; }
 .avatar { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--soft); color: var(--primary); font-size: .8rem; font-weight: 700; }
 .dot { display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; }
 .eyebrow { color: var(--primary); font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-.pill { padding: 6px 14px; border-radius: 999px; background: var(--soft); color: var(--primary); font-size: .8rem; font-weight: 700; white-space: nowrap; }
 
 /* Estrutura: no celular o menu fica embaixo */
 .topbar { display: flex; justify-content: flex-end; align-items: center; gap: 10px; min-height: 64px; padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
@@ -67,9 +66,6 @@ input.small { width: 72px; }
 .role-row button { padding: 8px 10px; }
 .role-row input.small { width: 100%; }
 .page-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-.demo-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 20px; padding: 12px 16px; border: 1px solid #e2daf5; border-radius: 12px; background: var(--soft); }
-.demo-banner small { display: block; color: var(--muted); }
-.demo-banner button { padding: 0; }
 
 .card { display: block; width: 100%; margin: 12px 0; padding: 18px; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 16px; text-align: left; }
 .card.row { display: flex; }
@@ -124,15 +120,14 @@ input.small { width: 72px; }
 .hero h1 { font-size: 2.1rem; line-height: 1.12; letter-spacing: -.04em; }
 .hero .lead { max-width: 460px; color: var(--muted); line-height: 1.7; }
 .hero .eyebrow { margin-top: 28px; color: var(--muted); }
-.hero blockquote, .hero-footer { display: none; }
+.hero blockquote { display: none; }
+.footer { padding: 24px 0 8px; text-align: center; color: var(--muted); font-size: .8rem; }
 .login-card { max-width: 475px; margin: 0 auto; padding: 24px; text-align: center; box-shadow: 0 20px 50px rgb(60 40 110 / .06); }
 .login-card > .icon-box, .login-card h2, .login-card > p.muted { text-align: left; }
 .login-card > .icon-box { display: grid; }
 .login-card label { text-align: left; }
 .login-card input { min-height: 48px; }
 .login-links { display: flex; flex-wrap: wrap; justify-content: center; }
-.divider { display: flex; align-items: center; gap: 16px; margin: 12px 0; color: var(--muted); font-size: .75rem; text-transform: uppercase; }
-.divider::before, .divider::after { content: ''; flex: 1; border-top: 1px solid var(--line); }
 .login-card > small { display: block; margin-top: 10px; }
 
 @media (min-width: 900px) {
@@ -159,6 +154,6 @@ input.small { width: 72px; }
   .hero h1 { font-size: 3.7rem; }
   .hero blockquote { display: block; margin: 48px 0 0; padding-left: 18px; border-left: 2px solid #d6ccf0; color: var(--muted); font-size: .9rem; }
   .hero cite { display: block; margin-top: 8px; font-size: .75rem; font-style: normal; }
-  .hero-footer { display: block; color: var(--muted); }
   .login-card { width: 100%; padding: 36px; }
+  .login .footer { grid-column: 1 / -1; padding: 0; }
 }

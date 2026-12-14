@@ -1,4 +1,4 @@
-import { supabase, run, isDemo, exitDemo } from './supabaseClient.js';
+import { supabase, run } from './supabaseClient.js';
 
 export const signIn = (email, password) =>
   run(supabase.auth.signInWithPassword({ email, password }));
@@ -11,4 +11,4 @@ export const resetPassword = (email) =>
 
 export const updatePassword = (password) => run(supabase.auth.updateUser({ password }));
 
-export const signOut = () => (isDemo ? exitDemo() : run(supabase.auth.signOut()));
+export const signOut = () => run(supabase.auth.signOut());

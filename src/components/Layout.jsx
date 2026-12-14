@@ -5,11 +5,11 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth.jsx';
 import { signOut } from '../services/authService.js';
-import { isDemo, exitDemo } from '../services/supabaseClient.js';
 import { listMinistries } from '../services/ministryService.js';
 import { listMembers } from '../services/memberService.js';
 import Avatar from './Avatar.jsx';
 import Brand from './Brand.jsx';
+import Footer from './Footer.jsx';
 
 const ACCESS = { admin: 'Administração', leader: 'Liderança', member: 'Membro' };
 
@@ -77,21 +77,12 @@ export default function Layout() {
       <div className="content">
         <header className="topbar">
           <span className="topbar-brand"><Brand /></span>
-          {isDemo && <span className="pill">● Demonstração</span>}
           <Avatar name={profile.name} />
           <button className="ghost topbar-exit" onClick={() => signOut()} aria-label="Sair"><LogOut size={18} /></button>
         </header>
         <main className="container">
-          {isDemo && (
-            <div className="demo-banner">
-              <span>
-                <strong>Dados de exemplo</strong>
-                <small>As alterações feitas aqui são temporárias e não serão salvas.</small>
-              </span>
-              <button className="link" onClick={exitDemo}>Sair da demonstração</button>
-            </div>
-          )}
           <Outlet />
+          <Footer />
         </main>
       </div>
     </div>

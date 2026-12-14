@@ -3,8 +3,9 @@ import { Navigate } from 'react-router-dom';
 import { ArrowRight, LogIn } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth.jsx';
 import { signIn, signUp, resetPassword } from '../services/authService.js';
-import { enterDemo, hasDatabase } from '../services/supabaseClient.js';
+import { hasDatabase } from '../services/supabaseClient.js';
 import Brand from '../components/Brand.jsx';
+import Footer from '../components/Footer.jsx';
 
 const MODES = {
   login: {
@@ -76,7 +77,6 @@ export default function Login() {
             <cite>1 Pedro 4:10</cite>
           </blockquote>
         </div>
-        <small className="hero-footer">Feito para servir melhor · Escalas da comunidade</small>
       </section>
 
       <form className="card login-card" onSubmit={submit}>
@@ -105,13 +105,8 @@ export default function Login() {
         ) : (
           <button type="button" className="link" onClick={() => go('login')}>Voltar</button>
         )}
-
-        <div className="divider">ou</div>
-        <button type="button" className="ghost wide" onClick={enterDemo}>
-          Explorar demonstração <ArrowRight size={18} />
-        </button>
-        <small className="muted">Sem cadastro real. Os dados da demonstração são temporários.</small>
       </form>
+      <Footer />
     </main>
   );
 }
