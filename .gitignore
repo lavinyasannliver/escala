@@ -1,3 +1,17 @@
 node_modules
 dist
 .env
+# Segredos e configurações locais
+.env
+.env.*
+!.env.example
+
+# Arquivos gerados
+node_modules/
+dist/
+
+# Logs, sistema e editor
+*.log
+.vscode/
+.DS_Store
+Thumbs.dbs
