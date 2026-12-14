@@ -82,7 +82,7 @@ export default function Layout() {
         </header>
         <main className="container">
           <Outlet />
-          <Footer />
+          {pathname === '/' && <Footer />}
         </main>
       </div>
     </div>
