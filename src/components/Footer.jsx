@@ -1,7 +1,3 @@
 export default function Footer() {
-  return (
-    <footer className="footer">
-      Desenvolvido com 💜 por <strong>Lavinya Sannliver</strong> · 2026
-    </footer>
-  );
+  return <footer className="footer">© 2026. Desenvolvido por Lavinya Sannliver</footer>;
 }

@@ -121,7 +121,7 @@ input.small { width: 72px; }
 .hero .lead { max-width: 460px; color: var(--muted); line-height: 1.7; }
 .hero .eyebrow { margin-top: 28px; color: var(--muted); }
 .hero blockquote { display: none; }
-.footer { align-self: end; padding: 8px 0; text-align: center; color: var(--muted); font-size: .8rem; }
+.footer { align-self: end; padding: 24px 0 8px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: .9rem; }
 .login-card { max-width: 475px; margin: 0 auto; padding: 24px; text-align: center; box-shadow: 0 20px 50px rgb(60 40 110 / .06); }
 .login-card > .icon-box, .login-card h2, .login-card > p.muted { text-align: left; }
 .login-card > .icon-box { display: grid; }
@@ -156,5 +156,5 @@ input.small { width: 72px; }
   .hero blockquote { display: block; margin: 32px 0 0; padding-left: 18px; border-left: 2px solid #d6ccf0; color: var(--muted); font-size: .9rem; }
   .hero cite { display: block; margin-top: 8px; font-size: .75rem; font-style: normal; }
   .login-card { width: 100%; margin: 0; padding: 32px 36px; }
-  .login .footer { grid-column: 1 / -1; padding: 0; }
+  .login .footer { grid-column: 1 / -1; padding: 24px 0 0; }
 }
