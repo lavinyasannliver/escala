@@ -149,11 +149,12 @@ input.small { width: 72px; }
   .container { width: 100%; padding: 32px 32px 48px; }
   .grid { grid-template-columns: 1fr 1fr; }
 
-  .login { grid-template-columns: 1fr 475px; align-items: center; gap: 80px; padding: 40px 64px; align-content: center; }
-  .hero { display: flex; flex-direction: column; justify-content: space-between; min-height: 640px; }
-  .hero h1 { font-size: 3.7rem; }
-  .hero blockquote { display: block; margin: 48px 0 0; padding-left: 18px; border-left: 2px solid #d6ccf0; color: var(--muted); font-size: .9rem; }
+  .login { grid-template-columns: minmax(0, 540px) 440px; justify-content: center; align-content: center; align-items: center; gap: 16px 80px; padding: 32px 40px; }
+  .hero { display: flex; flex-direction: column; gap: 32px; }
+  .hero .eyebrow { margin-top: 0; }
+  .hero h1 { margin: 12px 0; font-size: clamp(2.4rem, 4vw, 3.5rem); }
+  .hero blockquote { display: block; margin: 32px 0 0; padding-left: 18px; border-left: 2px solid #d6ccf0; color: var(--muted); font-size: .9rem; }
   .hero cite { display: block; margin-top: 8px; font-size: .75rem; font-style: normal; }
-  .login-card { width: 100%; padding: 36px; }
+  .login-card { width: 100%; margin: 0; padding: 32px 36px; }
   .login .footer { grid-column: 1 / -1; padding: 0; }
 }

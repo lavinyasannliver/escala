@@ -5,7 +5,7 @@ export default function Brand({ subtitle }) {
     <div className="brand">
       <span className="icon-box"><Church size={26} /></span>
       <span>
-        <strong>escala<em>.</em></strong>
+        <strong>Escala<em>.</em></strong>
         {subtitle && <small>{subtitle}</small>}
       </span>
     </div>
