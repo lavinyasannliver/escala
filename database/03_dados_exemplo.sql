@@ -25,7 +25,7 @@ join roles a on a.name = v.x
 join roles b on b.name = v.y;
 
 with people(name, email, phone, access, funcs) as (values
-  ('Administrador','admin@exemplo.com','(32) 90000-0000','admin', array[]::text[]),
+  ('Administrador','mestrecucasoares58@gmail.com','(32) 90000-0000','admin', array[]::text[]),
   ('Ana Souza','ana@exemplo.com','(32) 90000-0001','leader', array['Ministro','Back vocal']),
   ('Bruno Lima','bruno@exemplo.com','(32) 90000-0002','member', array['Violão','Ministro']),
   ('Carla Dias','carla@exemplo.com','(32) 90000-0003','member', array['Back vocal','Teclado']),
