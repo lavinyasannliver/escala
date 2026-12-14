@@ -9,7 +9,6 @@ import { listMinistries } from '../services/ministryService.js';
 import { listMembers } from '../services/memberService.js';
 import Avatar from './Avatar.jsx';
 import Brand from './Brand.jsx';
-import Footer from './Footer.jsx';
 
 const ACCESS = { admin: 'Administração', leader: 'Liderança', member: 'Membro' };
 
@@ -82,7 +81,6 @@ export default function Layout() {
         </header>
         <main className="container">
           <Outlet />
-          {pathname === '/' && <Footer />}
         </main>
       </div>
     </div>

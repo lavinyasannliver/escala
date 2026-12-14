@@ -5,6 +5,7 @@ import { useAuth } from '../hooks/useAuth.jsx';
 import { signIn, signUp, resetPassword } from '../services/authService.js';
 import { hasDatabase } from '../services/supabaseClient.js';
 import Brand from '../components/Brand.jsx';
+import Footer from '../components/Footer.jsx';
 
 const MODES = {
   login: {
@@ -105,6 +106,7 @@ export default function Login() {
           <button type="button" className="link" onClick={() => go('login')}>Voltar</button>
         )}
       </form>
+      <Footer />
     </main>
   );
 }

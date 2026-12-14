@@ -116,12 +116,12 @@ input.small { width: 72px; }
 .modal::backdrop { background: rgb(0 0 0 / .45); }
 
 /* Login */
-.login { display: grid; gap: 24px; max-width: 1200px; min-height: 100vh; margin: 0 auto; padding: 20px 16px; align-content: start; }
+.login { display: grid; gap: 24px; max-width: 1200px; min-height: 100vh; margin: 0 auto; padding: 20px 16px; grid-template-rows: auto auto 1fr; }
 .hero h1 { font-size: 2.1rem; line-height: 1.12; letter-spacing: -.04em; }
 .hero .lead { max-width: 460px; color: var(--muted); line-height: 1.7; }
 .hero .eyebrow { margin-top: 28px; color: var(--muted); }
 .hero blockquote { display: none; }
-.footer { padding: 24px 0 8px; text-align: center; color: var(--muted); font-size: .8rem; }
+.footer { align-self: end; padding: 8px 0; text-align: center; color: var(--muted); font-size: .8rem; }
 .login-card { max-width: 475px; margin: 0 auto; padding: 24px; text-align: center; box-shadow: 0 20px 50px rgb(60 40 110 / .06); }
 .login-card > .icon-box, .login-card h2, .login-card > p.muted { text-align: left; }
 .login-card > .icon-box { display: grid; }
@@ -149,7 +149,7 @@ input.small { width: 72px; }
   .container { width: 100%; padding: 32px 32px 48px; }
   .grid { grid-template-columns: 1fr 1fr; }
 
-  .login { grid-template-columns: minmax(0, 540px) 440px; justify-content: center; align-content: center; align-items: center; gap: 16px 80px; padding: 32px 40px; }
+  .login { grid-template-columns: minmax(0, 540px) 440px; justify-content: center; grid-template-rows: 1fr auto; align-items: center; gap: 16px 80px; padding: 32px 40px; }
   .hero { display: flex; flex-direction: column; gap: 32px; }
   .hero .eyebrow { margin-top: 0; }
   .hero h1 { margin: 12px 0; font-size: clamp(2.4rem, 4vw, 3.5rem); }
