@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-const EMPTY = { name: '', email: '', phone: '', access: 'member', active: true, roleIds: [], leaderOf: [] };
+const EMPTY = { name: '', email: '', access: 'member', active: true, roleIds: [], leaderOf: [] };
 
 export default function MemberForm({ member, ministries, busy, error, onSave, onDelete }) {
   const [form, setForm] = useState(member.id ? member : EMPTY);
@@ -11,8 +11,6 @@ export default function MemberForm({ member, ministries, busy, error, onSave, on
   return (
     <form onSubmit={(e) => { e.preventDefault(); onSave(form); }}>
       <label>Nome<input value={form.name} onChange={(e) => set('name', e.target.value)} required /></label>
-      <label>E-mail<input type="email" value={form.email} onChange={(e) => set('email', e.target.value)} required /></label>
-      <label>Telefone<input type="tel" value={form.phone ?? ''} onChange={(e) => set('phone', e.target.value)} /></label>
       <label>
         Perfil de acesso
         <select value={form.access} onChange={(e) => set('access', e.target.value)}>
@@ -21,6 +19,9 @@ export default function MemberForm({ member, ministries, busy, error, onSave, on
           <option value="admin">Administrador</option>
         </select>
       </label>
+      {form.access !== 'member' && (
+        <label>E-mail para entrar<input type="email" value={form.email} onChange={(e) => set('email', e.target.value)} required /></label>
+      )}
       <label className="check">
         <input type="checkbox" checked={form.active} onChange={(e) => set('active', e.target.checked)} /> Ativo
       </label>

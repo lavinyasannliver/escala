@@ -4,7 +4,6 @@ import ProtectedRoute from './components/ProtectedRoute.jsx';
 import Login from './pages/Login.jsx';
 import NewPassword from './pages/NewPassword.jsx';
 import NextSchedule from './pages/NextSchedule.jsx';
-import MySchedules from './pages/MySchedules.jsx';
 import CalendarPage from './pages/CalendarPage.jsx';
 import EventPage from './pages/EventPage.jsx';
 import Unavailability from './pages/Unavailability.jsx';
@@ -20,7 +19,6 @@ export default function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<Layout />}>
           <Route index element={<NextSchedule />} />
-          <Route path="minhas" element={<MySchedules />} />
           <Route path="calendario" element={<CalendarPage />} />
           <Route path="culto/:id" element={<EventPage />} />
           <Route path="indisponibilidade" element={<Unavailability />} />

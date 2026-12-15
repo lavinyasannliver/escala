@@ -50,7 +50,6 @@ export default function Members() {
               <Avatar name={m.name} />
               <span className="grow">
                 <strong>{m.name}{!m.active && ' (inativo)'}</strong>
-                <small>{m.phone}</small>
               </span>
               <span className="member-roles">
                 {roles.filter((r) => m.roleIds.includes(r.id)).map((r) => (

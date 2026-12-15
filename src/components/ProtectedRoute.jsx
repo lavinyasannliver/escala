@@ -1,12 +1,15 @@
-import { Navigate, Outlet } from 'react-router-dom';
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.jsx';
 import { signOut } from '../services/authService.js';
+import PublicSchedule from '../pages/PublicSchedule.jsx';
 
 export default function ProtectedRoute({ adminOnly = false }) {
   const { session, profile, loading, error, isAdmin } = useAuth();
+  const { pathname } = useLocation();
 
   if (loading) return <p className="center">Carregando…</p>;
-  if (!session) return <Navigate to="/entrar" replace />;
+  // Sem login, a página inicial mostra as escalas só para leitura
+  if (!session) return pathname === '/' ? <PublicSchedule /> : <Navigate to="/entrar" replace />;
   if (!profile) {
     return (
       <div className="container center">

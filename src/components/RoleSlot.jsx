@@ -1,7 +1,5 @@
 import { X } from 'lucide-react';
 
-const STATUS = { pending: 'Aguardando', confirmed: 'Confirmado' };
-
 /** Uma linha por vaga: função à esquerda, pessoa à direita. */
 export default function RoleSlot({ role, assigned, options, canEdit, busy, onChange, onRemove }) {
   const active = assigned.filter((a) => a.status !== 'declined');
@@ -17,7 +15,6 @@ export default function RoleSlot({ role, assigned, options, canEdit, busy, onCha
           <div key={current?.id ?? `empty${i}`} className="slot">
             <span>
               {label}
-              {current && <small className={`badge ${current.status}`}>{STATUS[current.status]}</small>}
             </span>
             {canEdit ? (
               <select value={current?.profile_id ?? ''} disabled={busy} aria-label={label}
