@@ -4,17 +4,27 @@ Site para montar e gerenciar as escalas de louvor, som e mídia e pregação. Pe
 
 ## Funcionalidades
 
-**Para a igreja**
-- Próximas escalas, músicas e mensagem, sem precisar de conta
-- Compartilhamento no WhatsApp
-
-**Para o líder**
+**Acesso**
 - Login por e-mail e senha, com recuperação de senha
-- Cadastro de membros, ministérios e funções, cada ministério com sua cor
+- Perfis de administrador, líder e membro
+
+**Cadastros**
+- Membros, com telefone, ministérios e funções
+- Ministérios e funções, cada ministério com sua cor
 - Cultos fixos e eventos especiais
+
+**Escalas**
 - Calendário mensal
 - Montagem por culto, sugerindo só quem exerce a função e está disponível
 - Geração automática do mês com rodízio equilibrado e ajuste manual
-- Registro de ausências e alerta de conflitos
-- Músicas com tom e link, tema e texto bíblico
+- Alerta de conflitos de função, horário e indisponibilidade
+
+**Participação**
+- Confirmação de presença ou pedido de substituição
+- Registro das datas em que não pode servir
+
+**Culto**
+- Lista de músicas com tom e link da cifra ou vídeo
+- Tema e texto bíblico da pregação
+- Compartilhamento da escala no WhatsApp
 - Exportação em PDF

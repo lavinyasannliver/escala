@@ -16,8 +16,10 @@ import SermonForm from './SermonForm.jsx';
 import SongList from './SongList.jsx';
 
 function status(assignments, vacancies) {
-  const filled = assignments.filter((a) => a.status !== 'declined').length;
-  return filled < vacancies ? ['pending', 'Em montagem'] : ['confirmed', 'Completa'];
+  const active = assignments.filter((a) => a.status !== 'declined');
+  if (active.length < vacancies) return ['pending', 'Em montagem'];
+  if (active.every((a) => a.status === 'confirmed')) return ['confirmed', 'Confirmada'];
+  return ['', 'Aguardando confirmações'];
 }
 
 export default function EventSchedule({ event, eventError, eventBusy, actEvent }) {

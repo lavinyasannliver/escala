@@ -56,7 +56,7 @@ export default function GeneratePanel({ data, busy, act, onClose }) {
       ))}
       <label className="check">
         <input type="checkbox" checked={redo} onChange={(e) => { setRedo(e.target.checked); setPreview(null); }} />
-        Refazer a escala dos próximos cultos
+        Refazer também quem ainda não confirmou
       </label>
       <button onClick={simulate} disabled={!selected.length}>Ver proposta</button>
 

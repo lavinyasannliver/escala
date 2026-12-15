@@ -1,10 +1,11 @@
 import { supabase, run } from './supabaseClient.js';
 
-const FIELDS = '*, member_roles(role_id), profile_contacts(email), ministry_leaders(ministry_id)';
+const FIELDS = '*, member_roles(role_id), profile_contacts(email, phone), ministry_leaders(ministry_id)';
 
 const normalize = (row) => ({
   ...row,
   email: row.profile_contacts?.email ?? '',
+  phone: row.profile_contacts?.phone ?? '',
   roleIds: (row.member_roles ?? []).map((r) => r.role_id),
   leaderOf: (row.ministry_leaders ?? []).map((l) => l.ministry_id),
 });
@@ -24,7 +25,7 @@ export const saveMember = (m) =>
     p_id: m.id ?? null,
     p_name: m.name.trim(),
     p_email: m.email,
-    p_phone: null,
+    p_phone: m.phone,
     p_access: m.access,
     p_active: m.active,
     p_roles: m.roleIds,
