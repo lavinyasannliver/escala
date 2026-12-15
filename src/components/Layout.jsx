@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
-  Ban, CalendarCheck, CalendarDays, Church, ListMusic, LogOut, Menu, Users,
+  Ban, CalendarCheck, CalendarDays, Church, ListMusic, LogOut, Menu, UserCheck, Users,
 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth.jsx';
 import { signOut } from '../services/authService.js';
@@ -27,6 +27,7 @@ export default function Layout() {
 
   const links = [
     { to: '/', icon: CalendarDays, label: 'Escalas' },
+    { to: '/minhas', icon: UserCheck, label: 'Minhas' },
     { to: '/calendario', icon: CalendarCheck, label: 'Calendário' },
     { to: '/indisponibilidade', icon: Ban, label: 'Ausências' },
     ...(isAdmin ? [

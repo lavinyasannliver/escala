@@ -1,18 +1,25 @@
 import { useState } from 'react';
-import { Link, Navigate } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 import { ArrowRight, LogIn } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth.jsx';
-import { signIn, resetPassword } from '../services/authService.js';
+import { signIn, signUp, resetPassword } from '../services/authService.js';
 import { hasDatabase } from '../services/supabaseClient.js';
 import Brand from '../components/Brand.jsx';
 import Footer from '../components/Footer.jsx';
 
 const MODES = {
   login: {
-    title: 'Área do líder',
-    subtitle: 'Entre para montar e editar as escalas.',
+    title: 'Boas-vindas',
+    subtitle: 'Entre para acessar as escalas da sua comunidade.',
     button: 'Entrar',
     action: (email, password) => signIn(email, password),
+  },
+  signup: {
+    title: 'Primeiro acesso',
+    subtitle: 'Use o e-mail cadastrado pela sua igreja.',
+    button: 'Criar senha',
+    action: (email, password) => signUp(email, password),
+    done: 'Enviamos um link de confirmação para o seu e-mail.',
   },
   reset: {
     title: 'Recuperar senha',
@@ -43,10 +50,7 @@ export default function Login() {
       await current.action(email.trim().toLowerCase(), password);
       if (current.done) setMessage({ type: 'success', text: current.done });
     } catch (err) {
-      const known = {
-        'Invalid login credentials': 'E-mail ou senha incorretos.',
-      };
-      const text = known[err.message] ?? err.message;
+      const text = err.message === 'Invalid login credentials' ? 'E-mail ou senha incorretos.' : err.message;
       setMessage({ type: 'error', text });
     } finally {
       setBusy(false);
@@ -84,7 +88,7 @@ export default function Login() {
           <label>
             Senha
             <input type="password" minLength={6} placeholder="Sua senha" value={password} onChange={(e) => setPassword(e.target.value)} required
-              autoComplete="current-password" />
+              autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} />
           </label>
         )}
         {message && <p className={`alert ${message.type}`}>{message.text}</p>}
@@ -95,12 +99,12 @@ export default function Login() {
 
         {mode === 'login' ? (
           <div className="login-links">
+            <button type="button" className="link" onClick={() => go('signup')}>Primeiro acesso</button>
             <button type="button" className="link" onClick={() => go('reset')}>Esqueci minha senha</button>
           </div>
         ) : (
           <button type="button" className="link" onClick={() => go('login')}>Voltar</button>
         )}
-        <Link to="/">‹ Ver as escalas sem entrar</Link>
       </form>
       <Footer />
     </main>

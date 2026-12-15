@@ -158,12 +158,3 @@ input.small { width: 72px; }
   .login-card { width: 100%; margin: 0; padding: 32px 36px; }
   .login .footer { grid-column: 1 / -1; padding: 24px 0 0; }
 }
-
-/* Página pública */
-.public { display: flex; flex-direction: column; min-height: 100vh; }
-.public-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
-.public-main { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 24px 16px; }
-.public-row { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); }
-.public-row strong { text-align: right; }
-.public .footer { margin: 0 16px; padding: 20px 0; }
-.login-card > a { display: block; margin-top: 16px; font-size: .9rem; }
